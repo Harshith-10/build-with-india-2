@@ -1,0 +1,5 @@
+train: /home/harsh/Downloads/build-with-india-2/train/train
+val: /home/harsh/Downloads/build-with-india-2/train/val
+test: /home/harsh/Downloads/build-with-india-2/test
+nc: 7
+names: ['OxygenTank', 'NitrogenTank', 'FirstAidBox', 'FireAlarm', 'SafetySwitchPanel', 'EmergencyPhone', 'FireExtinguisher']                                         
