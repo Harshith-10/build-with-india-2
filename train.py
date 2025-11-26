@@ -1,10 +1,11 @@
-EPOCHS = 10
-MOSAIC = 0.4
-OPTIMIZER = 'AdamW'
-MOMENTUM = 0.9
-LR0 = 0.0001
-LRF = 0.0001
+EPOCHS = 100
+MOSAIC = 1.0
+OPTIMIZER = 'auto'
+MOMENTUM = 0.937
+LR0 = 0.01
+LRF = 0.01
 SINGLE_CLS = False
+MIXUP = 0.1
 import argparse
 from ultralytics import YOLO
 import os
@@ -16,6 +17,8 @@ if __name__ == '__main__':
     parser.add_argument('--epochs', type=int, default=EPOCHS, help='Number of epochs')
     # mosaic
     parser.add_argument('--mosaic', type=float, default=MOSAIC, help='Mosaic augmentation')
+    # mixup
+    parser.add_argument('--mixup', type=float, default=MIXUP, help='Mixup augmentation')
     # optimizer
     parser.add_argument('--optimizer', type=str, default=OPTIMIZER, help='Optimizer')
     # momentum
@@ -30,18 +33,19 @@ if __name__ == '__main__':
     args = parser.parse_args()
     this_dir = os.path.dirname(__file__)
     os.chdir(this_dir)
-    weights_path = os.path.join(this_dir, "yolov8s.pt")
+    weights_path = os.path.join(this_dir, "yolov8m.pt")
     if os.path.exists(weights_path):
         model = YOLO(weights_path)
     else:
-        print("Weights not found at yolov8s.pt; using 'yolov8s' (will be downloaded by Ultralytics) ")
-        model = YOLO('yolov8s')
+        print("Weights not found at yolov8m.pt; using 'yolov8m' (will be downloaded by Ultralytics) ")
+        model = YOLO('yolov8m')
     results = model.train(
         data=os.path.join(this_dir, "yolo_params.yaml"), 
         epochs=args.epochs,
         device=args.device if args.device is not None else 0,
         single_cls=args.single_cls, 
         mosaic=args.mosaic,
+        mixup=args.mixup,
         optimizer=args.optimizer, 
         lr0 = args.lr0, 
         lrf = args.lrf, 
